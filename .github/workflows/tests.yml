@@ -45,7 +45,9 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # The download can hang. Stop it after 3 minutes and try again.
+      - name: Install the browser
+        run: for try in 1 2 3; do timeout -k 10 180 npx playwright install --with-deps ${{ matrix.browser }} && exit 0; done; exit 1
         if: matrix.browser
       - run: npx playwright test --project=${{ matrix.project }}
       - uses: actions/upload-artifact@v7
@@ -68,7 +70,9 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # The download can hang. Stop it after 3 minutes and try again.
+      - name: Install the browser
+        run: for try in 1 2 3; do timeout -k 10 180 npx playwright install --with-deps chromium && exit 0; done; exit 1
       - run: npm run test:bugs -- ${{ matrix.bug }}
 
   report:
