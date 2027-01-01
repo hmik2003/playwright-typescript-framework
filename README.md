@@ -39,7 +39,7 @@ A green run only means something if the tests can also turn red. The shop theref
 | A customer can read someone else's order | `a customer cannot open someone else's order` |
 | Signing out does not end the session | `a token stops working after signing out` |
 | Search depends on capital letters | `"KAHWA" finds 2 products` |
-| A double click places two orders | `a double click places one order` |
+| A double click sends the order twice | `a double click sends one order` |
 | HTML in a product name runs on the page | `a product name with HTML in it is shown as plain text` |
 | The email field has no label | `a customer can sign in with only the keyboard` |
 

@@ -16,7 +16,7 @@ const BUGS = {
   privacy: "A customer can read someone else's order",
   session: 'Signing out does not end the session',
   search: 'Search depends on capital letters',
-  'double-order': 'A double click places two orders',
+  'double-order': 'A double click sends the order twice',
   html: 'HTML in a product name runs on the page',
   label: 'The email field has no label',
 }

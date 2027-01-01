@@ -47,7 +47,7 @@ test('a wrong phone number is explained and nothing typed is lost', async ({ sig
   await expect(page.getByLabel('Address')).toHaveValue('12 Margalla Road')
 })
 
-test('a double click places one order', async ({ signedIn, page, checkout }) => {
+test('a double click sends one order', async ({ signedIn, page, checkout }) => {
   await signedIn.hasInCart(PRODUCTS.karak.id)
   let sent = 0
   await page.route('**/api/orders', async (route) => {
